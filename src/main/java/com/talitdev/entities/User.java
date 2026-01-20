@@ -3,6 +3,8 @@ import jakarta.persistence.*;
 
 import java.io.Serializable;
 import java.io.Serial;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity()
 @Table(name = "tb_users")
@@ -17,6 +19,8 @@ public class User implements Serializable {
     private String email;
     private String phone;
     private String password;
+
+    private List<Order> orders = new ArrayList<Order>();
 
     public User(Long id, String name, String email, String phone, String password) {
         super();
@@ -63,6 +67,9 @@ public class User implements Serializable {
         this.phone = phone;
     }
 
+    public List<Order> getOrders() {
+        return orders;
+    }
     public String getPassword() {
         return password;
     }
@@ -70,4 +77,5 @@ public class User implements Serializable {
     public void setPassword(String password) {
         this.password = password;
     }
+
 }
