@@ -1,4 +1,5 @@
 package com.talitdev.entities;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.io.Serializable;
@@ -20,7 +21,9 @@ public class User implements Serializable {
     private String phone;
     private String password;
 
-    private List<Order> orders = new ArrayList<Order>();
+    @JsonIgnore
+    @OneToMany(mappedBy = "customer")
+    private final List<Order> orders = new ArrayList<Order>();
 
     public User(Long id, String name, String email, String phone, String password) {
         super();

@@ -4,6 +4,7 @@ import com.talitdev.entities.User;
 import com.talitdev.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -17,10 +18,12 @@ public class UserService {
         this.repository= repository;
     }
 
+    @Transactional(readOnly = true)
     public List<User> findAll() {
         return repository.findAll();
     }
 
+    @Transactional(readOnly = true)
     public User findById(Long id) {
         Optional<User> userData = repository.findById(id);
         return userData.orElseThrow(() -> new RuntimeException("Usuário não encontrado"));

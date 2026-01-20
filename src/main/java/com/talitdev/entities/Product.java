@@ -24,13 +24,17 @@ public class Product implements Serializable {
     private Double price;
     private String imgUrl;
 
-    @ManyToMany
-    @JoinTable(name = "tb_products_category", joinColumns = @JoinColumn(name = "product_id"), inverseJoinColumns = @JoinColumn(name = "category_id"))
     @JsonIgnore
-    private Set<Category> categories = new HashSet<>();
+    @ManyToMany
+    @JoinTable(
+            name = "tb_products_category",
+            joinColumns = @JoinColumn(name = "product_id"),
+            inverseJoinColumns = @JoinColumn(name = "category_id")
+    )
+    private final Set<Category> categories = new HashSet<>();
 
     @OneToMany(mappedBy = "id.product")
-    private Set<OrderItem> items = new HashSet<>();
+    private final Set<OrderItem> items = new HashSet<>();
 
     public Product() {}
 
@@ -89,22 +93,30 @@ public class Product implements Serializable {
 
     @JsonIgnore
     public Set<Order> getOrders() {
-        Set<Order> set = new HashSet<>();
-        for (OrderItem x : items) {
-            set.add(x.getOrder());
+        if (items == null || items.isEmpty()) {
+            return new HashSet<>();
         }
-        return set;
+        try {
+            Set<Order> set = new HashSet<>();
+            Set<OrderItem> itemsCopy = new HashSet<>(items);
+            for (OrderItem x : itemsCopy) {
+                set.add(x.getOrder());
+            }
+            return set;
+        } catch (Exception e) {
+            return new HashSet<>();
+        }
     }
 
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Product product = (Product) o;
-        return Objects.equals(id, product.id) && Objects.equals(name, product.name) && Objects.equals(description, product.description) && Objects.equals(price, product.price) && Objects.equals(imgUrl, product.imgUrl) && Objects.equals(categories, product.categories);
+        return Objects.equals(id, product.id) && Objects.equals(name, product.name) && Objects.equals(description, product.description) && Objects.equals(price, product.price) && Objects.equals(imgUrl, product.imgUrl);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, description, price, imgUrl, categories);
+        return Objects.hash(id, name, description, price, imgUrl);
     }
 }
